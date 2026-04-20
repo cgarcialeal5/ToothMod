@@ -5,7 +5,12 @@ format: html
 editor: visual
 ---
 
-## 
+## Prelims
+
+```{r}
+library(tidyverse)
+
+```
 
 ## Introduction
 
