@@ -1,0 +1,12 @@
+---
+title: "Identifying Tooth Modification Patterns"
+author: "Cristina Garcia Leal"
+format: html
+editor: visual
+---
+
+## 
+
+## Introduction
+
+This documentation serves to explain the coding process used to identify patterns of modification on two or more teeth belonging to the same individual. Data is obtained from Romero's catalogues from 1960 and 1965. These catalogues only contain information for modified teeth, therefore there is no differentiation between absent and unmodified teeth and both are scored 'NA.' The data set contains information from 121 individuals, as individuals with only one modified tooth present were excluded from the sample.
