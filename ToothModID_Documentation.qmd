@@ -10,11 +10,86 @@ editor: visual
 ```{r}
 library(tidyverse)
 library(dplyr)
-
+library(janitor)
 library(arules)
 library(arulesViz)
+
 ```
 
 ## Introduction
 
-This documentation serves to explain the coding process used to identify patterns of modification on two or more teeth belonging to the same individual. Data is obtained from Romero's catalogues from 1960 and 1965. These catalogues only contain information for modified teeth, therefore there is no differentiation between absent and unmodified teeth and both are scored 'NA.' The data set contains information from 121 individuals, as individuals with only one modified tooth present were excluded from the sample.
+This documentation serves to explain the coding process used to identify patterns of modification on two or more teeth belonging to the same individual. Data is obtained from Romero's catalogs from 1960 and 1965. These catalogs only contain information for modified teeth, therefore there is no differentiation between absent and unmodified teeth and both are scored 'NA.' The data set contains information from 121 individuals, as individuals with only one modified tooth present were excluded from the sample. Data is first loaded into RStudio and "cleaned" to work within the parameters of the programming language.
+
+```{r}
+Teeth <- "C:/Users/cglea/OneDrive/UT-Austin/Repos/ToothMod/Data/TeethModificationInventory.csv"
+d <- read_csv(Teeth, col_names = TRUE)
+head(d)
+```
+
+For the sake of the analysis, tooth abbreviations will be used to name the columns. Here is the list of the abbreviations used by quadrant:
+
+-   **Upper Right Teeth**
+
+    -   Upper Right Central Incisor: URCI
+
+    -   Upper Right Lateral Incisor: URLI
+
+    -   Upper Right Canine: URC
+
+-   **Upper Left Teeth**
+
+    -   Upper Left Central Incisor: ULCI
+
+    -   Upper Left Lateral Incisor: ULLI
+
+    -   Upper Left Canine: ULC
+
+-   **Lower Right Teeth**
+
+    -   Lower Right Central Incisor: LRCI
+
+    -   Lower Right Lateral Incisor: LRLI
+
+    -   Lower Right Canine: LRC
+
+-   **Lower Left Teeth**
+
+    -   Lower Left Central Incisor: LLCI
+
+    -   Lower Left Lateral Incisor: LLLI
+
+    -   Lower Left Canine: LLC
+
+```{r}
+d <- d %>%
+  select(-"ID")
+d <- d %>%
+  rename(
+    ID = "#",
+    cat_no = "Catalogue #s",
+    URC  = "Canino Superior Derecho",
+    URLI = "Incisivo Lateral Superior Derecho",
+    URCI = "Incisivo Central Superior Derecho",
+    ULCI = "Incisivo Central Superior Izquierdo",
+    ULLI = "Incisivo Lateral Superior Izquierdo",
+    ULC  = "Canino Superior Izquierdo",
+    
+    LRC  = "Canino Inferior Derecho",
+    LRLI = "Incisivo Lateral Inferior Derecho",
+    LRCI = "Incisivo Central Inferior Derecho",
+    LLCI = "Incisivo Central Inferior Izquierdo",
+    LLLI = "Incisivo Lateral Inferior Izquierdo",
+    LLC  = "Canino Inferior Izquierdo",
+    
+    URP1 = "Primer Premolar Superior Derecho",
+    ULP1 = "Primer Premolar Superior Izquierdo",
+    
+    location = "Location",
+    burial = "Burial Found In",
+    time_period = "Time Period",
+    sex = "Sex",
+    n_teeth = "# of Teeth",
+    romero_year = "Romero Archive Year"
+  ) %>%
+  mutate(across(where(is.character), ~ na_if(., "-")))
+```

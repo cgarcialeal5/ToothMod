@@ -1,36 +1,53 @@
-install.packages(
-     "S7",
-      lib = .libPaths()[1],
-      repos = c(
-        "https://r-multiverse.r-universe.dev",
-        "https://cloud.r-project.org"
-      ),
-     dependencies = TRUE)
-file.exists(file.path(.libPaths()[1], "S7"))
+# Loading Data
+Teeth <- "C:/Users/cglea/OneDrive/UT-Austin/Repos/ToothMod/Data/TeethModificationInventory.csv"
+d <- read_csv(Teeth, col_names = TRUE)
+
+# Clean up
+## Remove ID
+d <- d %>%
+  select(-"ID")
+## Change Column Name 
+d <- d %>%
+  rename(
+    ID = "#",
+    cat_no = "Catalogue #s",
+    URC  = "Canino Superior Derecho",
+    URLI = "Incisivo Lateral Superior Derecho",
+    URCI = "Incisivo Central Superior Derecho",
+    ULCI = "Incisivo Central Superior Izquierdo",
+    ULLI = "Incisivo Lateral Superior Izquierdo",
+    ULC  = "Canino Superior Izquierdo",
+    
+    LRC  = "Canino Inferior Derecho",
+    LRLI = "Incisivo Lateral Inferior Derecho",
+    LRCI = "Incisivo Central Inferior Derecho",
+    LLCI = "Incisivo Central Inferior Izquierdo",
+    LLLI = "Incisivo Lateral Inferior Izquierdo",
+    LLC  = "Canino Inferior Izquierdo",
+    
+    URP1 = "Primer Premolar Superior Derecho",
+    ULP1 = "Primer Premolar Superior Izquierdo",
+    
+    location = "Location",
+    burial = "Burial Found In",
+    time_period = "Time Period",
+    sex = "Sex",
+    n_teeth = "# of Teeth",
+    romero_year = "Romero Archive Year"
+  ) %>%
+## Change "-" values to "NA"
+  mutate(across(where(is.character), ~ na_if(., "-")))
+
+# Check and fix consistency in modification style codes
+tooth_cols <- c(
+  "URC","URLI","URCI","ULCI","ULLI","ULC",
+  "LRC","LRLI","LRCI","LLCI","LLLI","LLC",
+  "URP1","ULP1"
+)
+d <- d %>%
+  mutate(across(all_of(tooth_cols), ~ str_trim(.))) %>%
+  mutate(across(all_of(tooth_cols), ~ str_to_upper(.)))
 
 
-remove.packages("S7", lib = .libPaths()[1])
-remove.packages("ps", lib = .libPaths()[1])
-remove.packages("tidyverse", lib = .libPaths()[1])
-
-version
-.libPaths()
-Sys.getenv("R_LIBS_USER")
-
-
-testfile <- file.path(Sys.getenv("R_LIBS_USER"), "test_write.txt")
-file.create(testfile)
-file.exists(testfile)
-unlink(testfile)
-
-
-dir.create(Sys.getenv("R_LIBS_USER"), recursive = TRUE, showWarnings = FALSE)
-
-testfile <- file.path(Sys.getenv("R_LIBS_USER"), "test_write.txt")
-file.create(testfile)
-file.exists(testfile)
-unlink(testfile)
-
-
-options(repos = c(CRAN = "https://cloud.r-project.org"))
-install.packages("rlang", type = "binary")
+unique(d$URC)
+unique(d$URLI)
