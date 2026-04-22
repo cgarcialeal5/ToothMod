@@ -8,61 +8,80 @@ editor: visual
 ## Prelims
 
 ```{r}
+#| echo: true
+#| eval: true
+#| output: false
+
 library(tidyverse)
 library(dplyr)
+library(stringr)
 library(janitor)
 library(arules)
 library(arulesViz)
+library(kableExtra)
 
 ```
 
 ## Introduction
 
-This documentation serves to explain the coding process used to identify patterns of modification on two or more teeth belonging to the same individual. Data is obtained from Romero's catalogs from 1960 and 1965. These catalogs only contain information for modified teeth, therefore there is no differentiation between absent and unmodified teeth and both are scored 'NA.' The data set contains information from 121 individuals, as individuals with only one modified tooth present were excluded from the sample. Data is first loaded into RStudio and "cleaned" to work within the parameters of the programming language.
+This documentation serves to explain the coding process used to identify patterns of modification on two or more teeth belonging to the same individual. Data is obtained from Romero's catalogs from 1960 and 1965. These catalogs only contain information for modified teeth, therefore there is no differentiation between absent and unmodified teeth and both are scored 'NA.' The data set contains information from 121 individuals, as individuals with only one modified tooth present were excluded from the sample.
+
+# Methodology
+
+## Data Import
+
+Data was stored as a CSV file and imported into R for processing and analysis.
 
 ```{r}
+#| echo: true
+#| eval: true
+#| output: false
+
+
 Teeth <- "C:/Users/cglea/OneDrive/UT-Austin/Repos/ToothMod/Data/TeethModificationInventory.csv"
-d <- read_csv(Teeth, col_names = TRUE)
-head(d)
+t <- read_csv(Teeth, col_names = TRUE)
 ```
 
-For the sake of the analysis, tooth abbreviations will be used to name the columns. Here is the list of the abbreviations used by quadrant:
+Once the data is loaded, the table should look like this:
+
+```{r}
+#| echo: false
+t %>%
+  kable() %>%
+  kable_styling() %>%
+  kableExtra::scroll_box(width = "100%", height = "600px")
+```
+
+## Data Cleaning and Standardization
+
+Initial data cleaning involved standardizing column names, removing redundant identified, and ensuring that the modification codes were consistent. Missing values coded as "-" were converted to `NA` values. Column names for teeth were abbreviated using initials. Here is the list of the abbreviations used by quadrant:
 
 -   **Upper Right Teeth**
-
     -   Upper Right Central Incisor: URCI
-
     -   Upper Right Lateral Incisor: URLI
-
     -   Upper Right Canine: URC
-
 -   **Upper Left Teeth**
-
     -   Upper Left Central Incisor: ULCI
-
     -   Upper Left Lateral Incisor: ULLI
-
     -   Upper Left Canine: ULC
-
 -   **Lower Right Teeth**
-
     -   Lower Right Central Incisor: LRCI
-
     -   Lower Right Lateral Incisor: LRLI
-
     -   Lower Right Canine: LRC
-
 -   **Lower Left Teeth**
-
     -   Lower Left Central Incisor: LLCI
-
     -   Lower Left Lateral Incisor: LLLI
-
     -   Lower Left Canine: LLC
 
 ```{r}
-d <- d %>%
+#| label: Data Cleaning
+#| echo: true
+
+# Remove ID
+d <- t %>%
   select(-"ID")
+
+# Change Column Name 
 d <- d %>%
   rename(
     ID = "#",
@@ -91,5 +110,262 @@ d <- d %>%
     n_teeth = "# of Teeth",
     romero_year = "Romero Archive Year"
   ) %>%
-  mutate(across(where(is.character), ~ na_if(., "-")))
+
+# Change "-" values to "NA"
+mutate(across(where(is.character), ~ na_if(., "-")))
+
+# Standardize codes
+tooth_cols <- c(
+  "URC","URLI","URCI","ULCI","ULLI","ULC",
+  "LRC","LRLI","LRCI","LLCI","LLLI","LLC",
+  "URP1","ULP1"
+)
+d <- d %>%
+  mutate(across(all_of(tooth_cols), ~ str_trim(.))) %>%
+  mutate(across(all_of(tooth_cols), ~ str_to_upper(.)))
+
 ```
+
+The resulting table should look like this:
+
+```{r}
+#| echo: false
+d %>%
+  kable() %>%
+  kable_styling() %>%
+  kableExtra::scroll_box(width = "100%", height = "600px")
+```
+
+## Defining Symmetry
+
+Symmetry is defined as the presence of identical modification codes between corresponding teeth across the anatomical position in the mouth. A pair of teeth were considered a match only if both teeth were present and the modification codes were identical. Comparisons were conducted between the four quadrants of the mouth. Although each quadrant of the human mouth contains eight teeth, for the purpose of this study, only the central incisor, lateral incisor, and canine were analyzed. The comparisons that were carried out were:
+
+1.  Upper left quadrant and upper right quadrant
+
+2.  Lower left quadrant and lower right quadrant
+
+3.  Upper left quadrant and lower left quadrant
+
+4.  Upper right quadrant and lower right quadrant.
+
+## Pattern Identification
+
+### Manual Example
+
+In order to validate the proposed analysis, the upper left and upper right quadrants were assessed for symmetry manually. For this analysis, a comparison table was created for the central incisor, lateral incisor, and canine of the upper quadrants. The table was filtered to remove individuals that did present symmetry in any teeth. For symmetric individuals, patterns were identified by uniting the codes of matched tooth pairs in the sequence: central incisor - lateral incisor - canine. If an individual included missing data for a pair, the position in the pattern sequence was labeled as `NA`.
+
+```{r}
+#| label: Manual Symmetry Assessment
+#| echo: true
+
+# Create a helper function
+same_mod_type <- function(a,b){
+  if(is.na(a) | is.na(b)){
+    return(NA)
+  }
+  a == b
+}
+
+# Create a comparison table (uc = upper comparison)
+uc <- d %>%
+  transmute(
+    ID, sex, burial, location,
+    
+    URC, ULC,
+    canine = mapply(same_mod_type, URC, ULC),
+    
+    URLI, ULLI,
+    lat_incisor = mapply(same_mod_type, URLI, ULLI),
+    
+    URCI, ULCI,
+    cen_incisor = mapply(same_mod_type, URCI, ULCI)
+  )
+
+# Extract symmetric individuals (us = upper symmetry)
+us <- uc %>%
+  rowwise() %>%
+  filter(
+    any(c_across(c(canine, lat_incisor, cen_incisor)) == TRUE, na.rm = TRUE) &
+    !any(c_across(c(canine, lat_incisor, cen_incisor)) == FALSE, na.rm = TRUE)
+  ) %>%
+  ungroup()
+
+# Identify pattern for each individual
+us <- us %>%
+  mutate(
+    pattern = paste(
+      if_else(is.na(URCI) | is.na(ULCI), "NA", URCI),
+      if_else(is.na(URLI) | is.na(ULLI), "NA", URLI),
+      if_else(is.na(URC) | is.na(ULC), "NA", URC),
+      sep = "-"
+    )
+  )
+
+# Count of patterns
+us_patterns <- us %>%
+  count(pattern, sort = TRUE)
+
+```
+
+The manual analysis should produce three tables:
+
+1.  The comparison table
+
+```{r}
+#| echo: false
+uc %>%
+  kable() %>%
+  kable_styling() %>%
+  kableExtra::scroll_box(width = "100%", height = "600px")
+```
+
+2.  The symmetry table
+
+```{r}
+#| echo: false
+us %>%
+  kable() %>%
+  kable_styling() %>%
+  kableExtra::scroll_box(width = "100%", height = "600px")
+```
+
+3.  The pattern count table
+
+```{r}
+#| echo: false
+us_patterns %>%
+  kable() %>%
+  kable_styling() %>%
+  kableExtra::scroll_box(width = "100%", height = "600px")
+```
+
+### General Function
+
+The manual example showed how this methodology can identify patterns of symmetry between two quadrants. However, rather than replicate the code for each comparison, a reusable function was developed. This function generates three tables: a comparison table, a table identifying symmetric individuals, and a table of pattern frequencies. The function works by imputing the following variables:
+
+-   data = data table (data table must contain columns for ID, sex, burial, and location)
+
+-   side1_canine = canine from quadrant 'a'
+
+-   side2_canine = canine from quadrant 'b'
+
+-   side1_lat = lateral incisor from quadrant 'a'
+
+-   side2_lat = lateral incisor from quadrant 'b'
+
+-   side1_cen = central incisor from quadrant 'a'
+
+-   side2_cen = central incisor from quadrant 'b'
+
+where quadrants 'a' and 'b' represent the two quadrants being used for comparison.
+
+```{r}
+#| label: General Function
+#| echo: true
+
+symmetry_tables <- function(data,
+                            side1_canine, side2_canine,
+                            side1_lat, side2_lat,
+                            side1_cen, side2_cen,
+                            id_cols = c("ID", "sex", "burial", "location")){
+  same_mod_type <- function(a, b){
+    if(is.na(a) | is.na(b)) {
+      return(NA)
+    }
+    a == b
+  }
+  
+  
+  pair_table <- data %>%
+    transmute(
+      across(all_of(id_cols)),
+      
+      a_canine = .data[[side1_canine]],
+      b_canine = .data[[side2_canine]],
+      canine = mapply(same_mod_type, .data[[side1_canine]], .data[[side2_canine]]),
+      
+      a_lat_incisor = .data[[side1_lat]],
+      b_lat_incisor = .data[[side2_lat]],
+      lat_incisor = mapply(same_mod_type, .data[[side1_lat]], .data[[side2_lat]]),
+      
+      a_cen_incisor = .data[[side1_cen]],
+      b_cen_incisor = .data[[side2_cen]],
+      cen_incisor = mapply(same_mod_type, .data[[side1_cen]], .data[[side2_cen]]),
+    )
+  
+  sym_table <- pair_table %>%
+    rowwise() %>%
+    filter(
+      any(c_across(c(canine, lat_incisor, cen_incisor)) == TRUE, na.rm = TRUE) &
+      !any(c_across(c(canine, lat_incisor, cen_incisor)) == FALSE, na.rm = TRUE)
+    ) %>%
+    ungroup() %>%
+    mutate(
+      pattern = paste(
+        if_else(is.na(a_canine) | is.na(b_canine), "NA", a_canine),
+        if_else(is.na(a_lat_incisor) | is.na(b_lat_incisor), "NA", a_lat_incisor),
+        if_else(is.na(a_cen_incisor) | is.na(b_cen_incisor), "NA", a_cen_incisor),
+        sep = "-"
+      )
+    )
+  
+  pattern_counts <- sym_table %>%
+    count(pattern, sort = TRUE)
+  list(
+    pairs = pair_table,
+    symmetric = sym_table,
+    pattern_counts = pattern_counts
+  )
+}
+
+```
+
+To test the function, it was used to generate the same analysis as the manual example (upper left and upper right quadrants).
+
+```{r}
+#| label: General Function Test
+#| echo: true
+
+u_func <- symmetry_tables(
+  data = d,
+  side1_canine = "URC",
+  side2_canine = "ULC",
+  side1_lat = "URLI",
+  side2_lat = "ULLI",
+  side1_cen = "URCI",
+  side2_cen = "ULCI"
+)
+```
+
+The test generates the same tables as before:
+
+```{r}
+#| label: General Function Test Results
+#| echo: true
+uc_func <- u_func$pairs
+
+us_func <- u_func$symmetric
+
+us_patterns_func <- u_func$pattern_counts
+
+```
+
+```{r}
+#| echo: false
+uc_func %>%
+  kable(caption = "Table 1. Upper Comparison") %>%
+  kable_styling() %>%
+  kableExtra::scroll_box(width = "100%", height = "600px")
+
+us_func %>%
+  kable(caption = "Table 2. Upper Symmetry") %>%
+  kable_styling() %>%
+  kableExtra::scroll_box(width = "100%", height = "600px")
+
+us_patterns_func %>%
+  kable(caption = "Table 3. Upper Pattern Frequency") %>%
+  kable_styling() %>%
+  kableExtra::scroll_box(width = "100%", height = "600px")
+```
+
+# Analysis
