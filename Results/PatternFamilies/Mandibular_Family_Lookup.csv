@@ -1,0 +1,14 @@
+"mand_pattern","exact_structure","letter_profile","mand_family","one_na_grouped"
+"C4-C8-C8-C8-C8-C4","All-three","C","All-six_C",FALSE
+"B2-C6-F4-F4-C6-B2","All-three","mixed_BCF","All-six_mixed_BCF",FALSE
+"B2-C6-A1-NA-C6-NA","All-three","mixed_ABC","All-three_mixed_ABC",FALSE
+"E1-A4-B4-B4-NA-NA","All-three","mixed_ABE","All-three_mixed_ABE",FALSE
+"B2-C5-C5-C5-C5-NA","All-three","mixed_BC","All-three_mixed_BC",FALSE
+"NA-G11-G11-G11-G11-E1","All-three","mixed_EG","All-three_mixed_EG",FALSE
+"E1-NA-NA-NA-NA-E1","C-only","E","C-only_E",FALSE
+"NA-A1-A1-A1-A1-NA","CI+LI","A","CI+LI_A",FALSE
+"NA-A1-A1-NA-A1-NA","CI+LI","A","CI+LI_A",FALSE
+"NA-NA-F4-F4-B2-NA","CI+LI","mixed_BF","CI+LI_mixed_BF",FALSE
+"NA-NA-B4-B4-NA-NA","CI-only","B","CI-only_B",FALSE
+"B2-NA-NA-NA-C5-B2","LI+C","mixed_BC","LI+C_mixed_BC",FALSE
+"NA-E1-NA-NA-E1-NA","LI-only","E","LI-only_E",FALSE

@@ -4,7 +4,6 @@ library(tidyr)
 library(tidyverse)
 library(dplyr)
 library(tibble)
-library(stringr)
 library(janitor)
 library(arules)
 library(arulesViz)
@@ -102,14 +101,7 @@ d_clean <- d %>%
 
 write.csv(d_clean, "Results/Data_Clean.csv", row.names = FALSE)
 
-#CREATE FUNCTIONS TO RECOGNIZE SYMMETRY
-same_mod_type <- function(a,b){
-  if(is.na(a) | is.na(b)){
-    return(NA)
-  }
-  a == b
-}
-
+#CREATE FUNCTION TO RECOGNIZE SYMMETRY
 symmetry_tables <- function(data,
                             side1_canine, side2_canine,
                             side1_lat, side2_lat,
@@ -419,4 +411,28 @@ jaw_symmetry <- jaw_patterns_all %>%
     )
   )
 write.csv(jaw_symmetry, "Results/Jaw_Symmetry.csv", row.names = FALSE)
+
+#MASTER TABLE FOR ANALYSIS
+analysis_df <- d_clean %>%
+  select(ID, sex, location, time_period) %>%
+  
+  left_join(
+    quadrant_patterns %>%
+      select(ID, max_right, max_left, mand_right, mand_left),
+    by = "ID"
+  ) %>%
+  
+  left_join(
+    jaw_patterns_all %>%
+      select(ID, max_pattern, mand_pattern),
+    by = "ID"
+  ) %>%
+  
+  left_join(
+    jaw_symmetry %>%
+      select(ID, jaw_relation),
+    by = "ID"
+  )
+write.csv(analysis_df, "Results/Analysis_Master_Table.csv", row.names = FALSE)
+
 

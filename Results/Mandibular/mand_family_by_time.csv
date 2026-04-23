@@ -1,0 +1,13 @@
+"","Classic","Conquest","Postclassic","Preclassic"
+"All-six_C",0,1,0,0
+"All-six_mixed_BCF",0,0,1,0
+"All-three_mixed_ABC",1,0,0,0
+"All-three_mixed_ABE",1,0,0,0
+"All-three_mixed_BC",0,0,1,0
+"All-three_mixed_EG",1,0,0,0
+"C-only_E",3,0,0,0
+"CI-only_B",3,0,0,0
+"CI+LI_A",0,0,2,0
+"CI+LI_mixed_BF",0,0,1,0
+"LI-only_E",1,0,0,0
+"LI+C_mixed_BC",0,0,1,0
