@@ -185,8 +185,12 @@ pattern_func <- upper_results$pattern_counts
 
 
 
-
-
+all_codes <- d %>%
+  select(all_of(tooth_cols)) %>%
+  unlist() %>%
+  unique() %>%
+  sort()
+view(all_codes)
 
 
 

@@ -1,0 +1,209 @@
+---
+title: "Untitled"
+format: html
+editor: visual
+---
+
+# Quadrant_Patterns
+
+## What this shows
+
+Across all quadrants combined, the most common raw quadrant patterns are:
+
+-    `B4-NA-NA` → **35**
+
+-    `NA-NA-E1` → **14**
+
+-    `NA-NA-B2` → **10**
+
+-    `C6-NA-NA` → **8**
+
+-    `NA-A1-NA` → \*\*7\`
+
+-   
+
+    ### Immediate interpretation
+
+This suggests:
+
+-    **single-tooth patterns dominate**
+
+-    the most frequent modifications are often concentrated in **one position only**
+
+-    repeated quadrant configurations exist, so patterning is **not random**
+
+### Important note
+
+Because your order is **CI–LI–C**, these mean:
+
+-    `B4-NA-NA` = **central incisor only**
+
+-    `NA-A1-NA` = **lateral incisor only**
+
+-    `NA-NA-E1` = **canine only**
+
+    That is actually a strong result for your presentation.
+
+## What to say in the PPT
+
+A good sentence would be:
+
+> 
+>
+> When all quadrants were considered together, the most common patterns were dominated by single modified teeth, especially isolated central incisors and canines, suggesting selective rather than uniformly distributed dental modification.
+
+# RESULT 1 — Symmetry prevalence (VERY STRONG)
+
+## Numbers:
+
+-   
+
+-    **Maxillary symmetry:** 67 / 121
+
+-   
+
+-    **Mandibular symmetry:** 17 / 121
+
+-   
+
+## Slide:
+
+**Title:** Symmetry Distribution Across the Dentition
+
+**Table:**
+
+| Jaw        | Symmetric Individuals |
+|------------|-----------------------|
+| Maxillary  | 67                    |
+| Mandibular | 17                    |
+
+## What to say:
+
+> 
+>
+> Symmetry is far more common in the maxillary dentition than in the mandibular dentition, suggesting stronger patterning or standardization in the upper teeth.
+
+👉 This is your **strongest finding**
+
+# 🧠 🔥 RESULT 2 — Most common maxillary patterns
+
+## Top pattern:
+
+```         
+NA-NA-B4-B4-NA-NA (n = 13)
+```
+
+👉 Meaning:
+
+-   
+
+-    central incisors only
+
+-   
+
+-    perfectly mirrored
+
+-   
+
+## Slide:
+
+**Title:** Most Common Maxillary Patterns
+
+| Pattern           | Count |
+|-------------------|-------|
+| NA-NA-B4-B4-NA-NA | 13    |
+| E1-NA-NA-NA-NA-E1 | 3     |
+| NA-NA-C6-C6-NA-NA | 3     |
+
+## What to say:
+
+> 
+>
+> The most common maxillary pattern involves symmetric modification of the central incisors only, indicating a strong preference for selective tooth modification rather than full dentition alteration.
+
+# 🧠 🔥 RESULT 3 — Mandibular patterns (weaker structure)
+
+## Top patterns:
+
+-   
+
+-    `E1-NA-NA-NA-NA-E1` (3)
+
+-   
+
+-    `NA-NA-B4-B4-NA-NA` (3)
+
+-   
+
+👉 No dominant pattern like in maxilla
+
+## Slide:
+
+**Title:** Mandibular Pattern Distribution
+
+| Pattern           | Count |
+|-------------------|-------|
+| E1-NA-NA-NA-NA-E1 | 3     |
+| NA-NA-B4-B4-NA-NA | 3     |
+
+## What to say:
+
+> 
+>
+> In contrast, mandibular patterns are less frequent and more variable, with no single dominant configuration, suggesting less structured or less consistently applied modification practices.
+
+# 🧠 🔥 RESULT 4 — Compare to quadrant patterns
+
+From earlier:
+
+-   
+
+-    `B4-NA-NA` was most common (n = 35)
+
+-   
+
+👉 This aligns with:
+
+-   
+
+-    central incisor dominance
+
+-   
+
+-    repeated across scales
+
+-   
+
+## What to say:
+
+> 
+>
+> Patterns observed at the quadrant level are consistent with those seen at the jaw level, reinforcing that modifications often focus on specific tooth types, particularly central incisors.
+
+# 🧠 🎯 BIG INTERPRETATION (FINAL SLIDE)
+
+## Slide: Interpretation
+
+-   
+
+-    Patterns are **not random**
+
+-   
+
+-    Modifications are **selective (single-tooth dominance)**
+
+-   
+
+-    Strong **maxillary structuring**
+
+-   
+
+-    Weak or inconsistent **mandibular structuring**
+
+-   
+
+## Say this:
+
+> 
+>
+> Dental modification practices appear structured but selective, with strong emphasis on the maxillary dentition and repeated patterns focused on specific tooth types, particularly the central incisors.

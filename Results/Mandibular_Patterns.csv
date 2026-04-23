@@ -1,0 +1,122 @@
+"ID","sex","location","time_period","mand_pattern"
+1,"F","Oaxaca","Postclassic",NA
+2,"F","Oaxaca","Postclassic",NA
+3,"M","Oaxaca","Postclassic","B2-C6-F4-F4-C6-B2"
+4,NA,"Ocampo","Classic",NA
+5,"M","Chiapas","Classic",NA
+6,NA,"Chiapas","Classic",NA
+7,"M","Oaxaca","Postclassic",NA
+10,"F","Oaxaca","Postclassic","NA-A1-A1-NA-A1-NA"
+11,NA,"San Luis Potosi",NA,NA
+12,NA,"Yagul","Postclassic",NA
+13,NA,"Chiapas","Preclassic",NA
+16,NA,"Tlatilco","Preclassic",NA
+17,"F","Oaxaca","Postclassic",NA
+18,NA,"Chiapas","Classic",NA
+19,NA,"Palenque","Classic",NA
+20,NA,"Veracruz","Classic","NA-NA-B4-B4-NA-NA"
+21,NA,"Veracruz","Classic",NA
+22,NA,"Veracruz","Classic","NA-NA-B4-B4-NA-NA"
+23,"M","Veracruz","Classic",NA
+24,"F","Veracruz","Classic",NA
+25,"F","Veracruz","Postclassic",NA
+26,"M","Veracruz","Postclassic",NA
+27,"F","Veracruz","Postclassic",NA
+28,"M","Veracruz","Postclassic",NA
+29,"F","Veracruz","Postclassic",NA
+30,"F","Veracruz","Postclassic",NA
+31,"M","Veracruz","Postclassic","B2-C5-C5-C5-C5-NA"
+32,"F","Veracruz","Postclassic",NA
+33,"M","Veracruz","Postclassic",NA
+34,"M","Veracruz","Postclassic",NA
+35,"F","Veracruz","Postclassic",NA
+36,"M","Veracruz","Postclassic",NA
+37,"M","Veracruz","Postclassic",NA
+38,"F","Veracruz","Postclassic",NA
+39,"M","Veracruz","Postclassic",NA
+40,"F","Veracruz","Postclassic",NA
+42,"M","Veracruz","Postclassic",NA
+43,"M","Veracruz","Postclassic",NA
+44,"M","Veracruz","Postclassic",NA
+47,"M","Palenque","Classic",NA
+48,NA,"Palenque","Classic",NA
+49,NA,"Palenque","Classic","B2-C6-A1-NA-C6-NA"
+51,"M","Palenque","Classic",NA
+53,"F","Veracruz","Postclassic",NA
+56,NA,"San Luis Potosi","Postclassic",NA
+61,"F","San Luis Potosi","Postclassic",NA
+63,"F","Veracruz","Postclassic","NA-A1-A1-A1-A1-NA"
+64,NA,"Veracruz","Postclassic",NA
+65,"F","Veracruz","Postclassic",NA
+67,"F","Valle Nacional","Postclassic","B2-NA-NA-NA-C5-B2"
+68,NA,"Valle Nacional","Postclassic","NA-NA-F4-F4-B2-NA"
+70,"M","Oaxaca",NA,NA
+71,"F","Valle Nacional",NA,NA
+72,"M","Michoacan","Postclassic",NA
+73,"M","Chiapas","Classic","NA-G11-G11-G11-G11-E1"
+74,"M","Jaina","Classic","E1-NA-NA-NA-NA-E1"
+75,"F","Chiapas","Classic",NA
+76,"M","Jaina","Classic",NA
+78,"M","Jaina","Classic",NA
+79,"M","Jaina","Classic",NA
+80,"F","Jaina","Classic",NA
+81,"M","Jaina","Classic",NA
+83,"F","Jaina","Classic",NA
+84,"M","Jaina","Classic",NA
+85,"M","Jaina","Classic",NA
+86,"M","Jaina","Classic",NA
+87,"M","Jaina","Classic","NA-E1-NA-NA-E1-NA"
+88,"M","Jaina","Classic",NA
+89,"M","Jaina","Classic","E1-NA-NA-NA-NA-E1"
+90,"M","Jaina","Classic",NA
+91,"M","Jaina","Classic",NA
+94,"M","Jaina","Classic","E1-A4-B4-B4-NA-NA"
+95,"F","Jaina","Classic",NA
+96,"F","Jaina","Classic","NA-NA-B4-B4-NA-NA"
+97,"F","Jaina","Classic",NA
+102,"M","Jaina","Classic",NA
+103,"F","Jaina","Classic",NA
+104,"F","Jaina","Classic",NA
+105,"M","Jaina","Classic",NA
+106,"M","Jaina","Classic",NA
+108,"M","Jaina","Classic",NA
+109,"M","Jaina","Classic",NA
+121,"M","Jaina","Classic",NA
+122,"M","Jaina","Classic",NA
+123,"M","Jaina","Classic",NA
+124,"F","Jaina","Classic",NA
+125,"M","Jaina","Classic",NA
+126,"F","Jaina","Classic",NA
+130,"F","Jaina","Classic",NA
+133,"F","San Luis Potosi","Conquest","C4-C8-C8-C8-C8-C4"
+134,"F","San Luis Potosi","Conquest",NA
+135,"F","San Luis Potosi","Conquest",NA
+136,"F","San Luis Potosi","Conquest",NA
+137,"F","San Luis Potosi","Conquest",NA
+139,"F","Jiquipilas","Classic",NA
+140,"M","Chiapas","Classic",NA
+141,"M","Huasteca","Postclassic",NA
+143,"M","Huapalcalco","Classic",NA
+144,"M","Huapalcalco","Classic",NA
+147,"F","Occidente","Postclassic",NA
+148,"M","Chiapas","Classic","E1-NA-NA-NA-NA-E1"
+152,"F","San Luis Potosi","Conquest",NA
+175,NA,"Jaina","Classic",NA
+182,"M","Jaina","Classic",NA
+183,"M","Jaina","Classic",NA
+184,"M","Jaina","Classic",NA
+185,"M","Jaina","Classic",NA
+186,"M","Jaina","Classic",NA
+188,"F","Jaina","Classic",NA
+192,"F","Puebla","Postclassic",NA
+207,"M","Teotihuacan","Classic",NA
+208,"F","Teotihuacan","Classic",NA
+209,"M","Teotihuacan","Classic",NA
+212,NA,"Tlatelolco","Postclassic",NA
+217,"F","Tlatilco","Preclassic",NA
+218,"M","Tlatilco","Preclassic",NA
+219,NA,"Veracruz","Postclassic",NA
+220,"M","Zaachila","Postclassic",NA
+226,NA,"Zaachila","Postclassic",NA
+237,"F","San Luis Potosi","Conquest",NA
+NA,NA,NA,NA,NA

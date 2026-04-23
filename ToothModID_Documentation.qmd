@@ -5,7 +5,7 @@ format: html
 editor: visual
 ---
 
-## Prelims
+# Prelims
 
 ```{r}
 #| echo: true
@@ -14,6 +14,7 @@ editor: visual
 
 library(tidyverse)
 library(dplyr)
+library(tibble)
 library(stringr)
 library(janitor)
 library(arules)
@@ -22,7 +23,7 @@ library(kableExtra)
 
 ```
 
-## Introduction
+# Introduction
 
 This documentation serves to explain the coding process used to identify patterns of modification on two or more teeth belonging to the same individual. Data is obtained from Romero's catalogs from 1960 and 1965. These catalogs only contain information for modified teeth, therefore there is no differentiation between absent and unmodified teeth and both are scored 'NA.' The data set contains information from 121 individuals, as individuals with only one modified tooth present were excluded from the sample.
 
@@ -138,15 +139,7 @@ d %>%
 
 ## Defining Symmetry
 
-Symmetry is defined as the presence of identical modification codes between corresponding teeth across the anatomical position in the mouth. A pair of teeth were considered a match only if both teeth were present and the modification codes were identical. Comparisons were conducted between the four quadrants of the mouth. Although each quadrant of the human mouth contains eight teeth, for the purpose of this study, only the central incisor, lateral incisor, and canine were analyzed. The comparisons that were carried out were:
-
-1.  Upper left quadrant and upper right quadrant
-
-2.  Lower left quadrant and lower right quadrant
-
-3.  Upper left quadrant and lower left quadrant
-
-4.  Upper right quadrant and lower right quadrant.
+Symmetry is defined as the presence of identical modification codes between corresponding teeth across the anatomical position in the mouth. A pair of teeth were considered a match only if both teeth were present and the modification codes were identical.
 
 ## Pattern Identification
 
@@ -169,7 +162,7 @@ same_mod_type <- function(a,b){
 # Create a comparison table (uc = upper comparison)
 uc <- d %>%
   transmute(
-    ID, sex, burial, location,
+    ID, sex, burial, location,time_period,
     
     URC, ULC,
     canine = mapply(same_mod_type, URC, ULC),
@@ -243,7 +236,7 @@ us_patterns %>%
 
 The manual example showed how this methodology can identify patterns of symmetry between two quadrants. However, rather than replicate the code for each comparison, a reusable function was developed. This function generates three tables: a comparison table, a table identifying symmetric individuals, and a table of pattern frequencies. The function works by imputing the following variables:
 
--   data = data table (data table must contain columns for ID, sex, burial, and location)
+-   data = data table (data table must contain columns for ID, sex, burial, location, and time_period)
 
 -   side1_canine = canine from quadrant 'a'
 
@@ -267,7 +260,7 @@ symmetry_tables <- function(data,
                             side1_canine, side2_canine,
                             side1_lat, side2_lat,
                             side1_cen, side2_cen,
-                            id_cols = c("ID", "sex", "burial", "location")){
+                            id_cols = c("ID", "sex", "burial", "location", "time_period")){
   same_mod_type <- function(a, b){
     if(is.na(a) | is.na(b)) {
       return(NA)
@@ -369,3 +362,118 @@ us_patterns_func %>%
 ```
 
 # Analysis
+
+## Comparing Teeth in Each Quadrant
+
+Comparisons were conducted between the four quadrants of the mouth. Although each quadrant of the human mouth contains eight teeth, for the purpose of this study, only the central incisor, lateral incisor, and canine were analyzed. The comparisons that were carried out were:
+
+1.  Upper left quadrant and upper right quadrant
+
+    ```{r}
+    # Generate analysis
+    up <- symmetry_tables(
+      data = d,
+      side1_canine = "URC",
+      side2_canine = "ULC",
+      side1_lat = "URLI",
+      side2_lat = "ULLI",
+      side1_cen = "URCI",
+      side2_cen = "ULCI"
+    )
+    # Extract tables
+    up_c <- up$pairs
+    up_s <- up$symmetric
+    up_patterns <- up$pattern_counts
+    ```
+
+2.  Lower right quadrant and lower left quadrant
+
+    ```{r}
+    # Generate analysis
+    lo <- symmetry_tables(
+      data = d,
+      side1_canine = "LRC",
+      side1_lat =  "LRLI",
+      side1_cen =  "LRCI",
+      side2_canine =  "LLC",
+      side2_lat =  "LLLI",
+      side2_cen =  "LLCI"
+    )
+    # Extract tables
+    lo_c <- lo$pairs
+    lo_s <- lo$symmetric
+    lo_patterns <- lo$pattern_counts
+    ```
+
+3.  Upper right quadrant and lower right quadrant
+
+    ```{r}
+    # Generate analysis
+    ri <- symmetry_tables(
+      data = d,
+      side1_canine = "URC",
+      side1_lat =  "URLI",
+      side1_cen =  "URCI",
+      side2_canine =  "LRC",
+      side2_lat =  "LRLI",
+      side2_cen =  "LRCI"
+    )
+    # Extract tables
+    ri_c <- ri$pairs
+    ri_s <- ri$symmetric
+    ri_patterns <- ri$pattern_counts
+    ```
+
+4.  Upper left quadrant and lower left quadrant
+
+    ```{r}
+    # Generate analysis
+    le <- symmetry_tables(
+      data = d,
+      side1_canine = "ULC",
+      side1_lat =  "ULLI",
+      side1_cen =  "ULCI",
+      side2_canine =  "LLC",
+      side2_lat =  "LLLI",
+      side2_cen =  "LLCI"
+    )
+    # Extract tables
+    le_c <- le$pairs
+    le_s <- le$symmetric
+    le_patterns <- le$pattern_counts
+    ```
+
+## Summary Table
+
+```{r}
+sym_summary <- tibble(
+  comparison = c("Upper right and left quadrants", "Lower right and left quadrants", "Right upper and lower quadrants", "Left upper and lower quadrants"),
+  sym_individuals = c(
+    nrow(up_s),
+    nrow(lo_s),
+    nrow(ri_s),
+    nrow(le_s)
+  ),
+  unique_patterns = c(
+    nrow(up_patterns),
+    nrow(lo_patterns),
+    nrow(ri_patterns),
+    nrow(le_patterns)
+  ),
+  most_common_pattern = c(
+    up_patterns$pattern[1],
+    lo_patterns$pattern[1],
+    ri_patterns$pattern[1],
+    le_patterns$pattern[1]
+  )
+)
+```
+
+```{r}
+#| echo: false
+sym_summary %>%
+  kable() %>%
+  kable_styling() %>%
+  kableExtra::scroll_box(width = "100%", height = "600px")
+
+```
